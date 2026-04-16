@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heart-disease-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: heart-disease-api
+  template:
+    metadata:
+      labels:
+        app: heart-disease-api
+    spec:
+      containers:
+        - name: api
+          image: hiba18/heart-disease-api:latest
+          ports:
+            - containerPort: 8000
+          envFrom:                         
+          - configMapRef:                   
+              name: heart-disease-config    
+
+
+              
